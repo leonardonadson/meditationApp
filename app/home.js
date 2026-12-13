@@ -1,18 +1,61 @@
-import { Redirect } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
 import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AccessPage, Feedback, PrimaryAction } from '../components/access';
+import { Brand, Feedback, colors } from '../components/access';
+import { DailyMeditation, PopularMeditation, Welcome } from '../components/meditation-home';
+import { dailyOrder, meditations } from '../data/meditations';
 import { useSession } from '../storage/session';
 
 export default function Home() {
   const { profile, signOut } = useSession();
   const [error, setError] = useState('');
+  const [signingOut, setSigningOut] = useState(false);
   if (!profile) return <Redirect href="/login" />;
 
+  async function leave() {
+    setSigningOut(true);
+    setError('');
+    try {
+      await signOut();
+    } catch {
+      setError('Não foi possível sair. Tente novamente.');
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  // O catálogo destaca uma prática popular e ordena as recomendações pela data do dispositivo.
   return (
-    <AccessPage title={`Olá, ${profile.name.split(/\s+/)[0]}!`} description="Sua sessão está aberta.">
-      <Feedback error>{error}</Feedback>
-      <PrimaryAction title="Sair da conta" onPress={() => signOut().catch(() => setError('Tente sair novamente.'))} />
-    </AccessPage>
+    <SafeAreaView style={styles.safeArea}>
+      <Stack.Screen options={{ title: 'Entreato · Explorar' }} />
+      <ScrollView contentContainerStyle={styles.frame}>
+        <View style={styles.content}>
+          <View style={styles.header}>
+            <Brand />
+            <Pressable accessibilityRole="button" onPress={leave} disabled={signingOut} style={styles.signOut}>
+              <Text style={styles.signOutText}>Sair da conta</Text>
+            </Pressable>
+          </View>
+          <Feedback error>{error}</Feedback>
+          <Welcome name={profile.name} />
+          <PopularMeditation item={meditations[0]} />
+          <DailyMeditation items={dailyOrder(new Date())} />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  safeArea: { flex: 1, backgroundColor: colors.background },
+  frame: { alignItems: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28 },
+  content: { width: '100%', maxWidth: 720, gap: 18 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  signOut: {
+    minHeight: 44, justifyContent: 'center', paddingHorizontal: 10,
+    borderWidth: 1, borderColor: colors.line, borderRadius: 10,
+  },
+  signOutText: { color: colors.accent, fontWeight: '700' },
+});

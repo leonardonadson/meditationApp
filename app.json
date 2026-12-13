@@ -6,6 +6,6 @@
     "orientation": "default",
     "userInterfaceStyle": "light",
     "plugins": ["expo-router"],
-    "web": { "bundler": "metro" }
+    "web": { "bundler": "metro", "lang": "pt-BR", "themeColor": "#edf3e9" }
   }
 }

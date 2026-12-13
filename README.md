@@ -1,6 +1,6 @@
 # Entreato · Aplicativo de meditação
 
-Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes e persistência da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
+Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes, persistência e integração de API da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
 
 ## Executar o aplicativo Expo
 
@@ -28,6 +28,12 @@ Adicione uma meditação aos favoritos na tela de detalhes e abra **Meus favorit
 Na versão web, abra **Application → Local storage** no Chrome e procure pelas chaves com o prefixo `@entreato/favorites/`.
 
 [Código da persistência](storage/favorites.js) · [Armazenamento local](evidencias/evidence-persistence.png) · [Tela integrada à persistência](evidencias/evidence-integrateScreen-persistence.png)
+
+## Buscar uma reflexão
+
+Ao fim de **Explorar**, o componente **Reflexão do dia** consulta uma citação aleatória do DummyJSON e mostra o texto, o autor e a fonte. Use **Buscar outra reflexão** para fazer uma nova consulta. Em caso de falha, aparece uma amostra local identificada com a opção **Tentar novamente**. [Documentação do DummyJSON](https://dummyjson.com/docs/quotes)
+
+[Código da consulta GET](components/daily-quote.js) · [Captura do código](evidencias/evidence-fetch-apiData.png) · [Reflexão exibida em Explorar](evidencias/evidence-api-ux.png)
 
 ## Abrir o protótipo web
 

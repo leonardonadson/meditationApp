@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Brand, Feedback, colors } from '../components/access';
+import { DailyQuote } from '../components/daily-quote';
 import { DailyMeditation, PopularMeditation, Welcome } from '../components/meditation-home';
 import { dailyOrder, meditations } from '../data/meditations';
 import { useSession } from '../storage/session';
@@ -43,6 +44,7 @@ export default function Home() {
           <Link href="/favoritos" style={styles.favorites}>Meus favoritos</Link>
           <PopularMeditation item={meditations[0]} />
           <DailyMeditation items={dailyOrder(new Date())} />
+          <DailyQuote />
         </View>
       </ScrollView>
     </SafeAreaView>

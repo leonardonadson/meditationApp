@@ -1,6 +1,6 @@
 # Entreato · Aplicativo de meditação
 
-Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login e tela inicial da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
+Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial e detalhes da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
 
 ## Executar o aplicativo Expo
 
@@ -13,9 +13,11 @@ npm run web
 
 Entre com **demo@exemplo.com** e **demo123** ou cadastre uma conta com dados fictícios. Ao cadastrar, volte à entrada e informe seu e-mail ou usuário e a senha escolhida. A conta e a sessão ficam no armazenamento local do aplicativo.
 
-Em **Explorar**, abra o destaque popular ou um cartão de **Meditações do dia** para conferir as instruções da prática.
+Em **Explorar**, abra o destaque popular ou um cartão de **Meditações do dia**. Na tela de detalhes, alterne entre **Sobre** e **Instruções**, compartilhe os dados da prática ou guarde-a como favorita. Os favoritos ficam salvos por conta. Use **Voltar para Explorar** para retornar ao catálogo.
 
 [Repositório para envio](https://github.com/leonardonadson/meditationApp) · [Captura da tela inicial](evidencias/home-screen-evidence.png)
+
+[Navegação de Explorar para detalhes](evidencias/evidence-detail-navigation.jpg) · [Tela de detalhes](evidencias/evidence-detail-screen.png)
 
 ## Abrir o protótipo web
 

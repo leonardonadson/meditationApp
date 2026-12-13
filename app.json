@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Entreato",
+    "slug": "entreato",
+    "scheme": "entreato",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "web": { "bundler": "metro" }
+  }
+}

@@ -2,6 +2,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 
 const accountKey = '@entreato/accounts';
+const sessionKey = '@entreato/session';
+const demoProfile = {
+  id: 'demo',
+  name: 'Lia Costa',
+  username: 'demo',
+  email: 'demo@exemplo.com',
+  age: 26,
+  country: 'Brasil',
+};
 export const normalize = (value) => value.trim().toLowerCase();
 
 export function validateRegistration(fields) {
@@ -35,6 +44,12 @@ export async function registerAccount(fields) {
   const email = normalize(fields.email);
   const salt = Crypto.randomUUID();
   const digest = await passwordDigest(fields.password, salt);
+  const locks = globalThis.navigator?.locks;
+  const save = () => saveAccount(fields, username, email, salt, digest);
+  return locks ? locks.request(accountKey, save) : save();
+}
+
+async function saveAccount(fields, username, email, salt, digest) {
   const accounts = await readAccounts();
   if (username === 'demo' || email === 'demo@exemplo.com' ||
       accounts.some((account) => account.username === username || account.email === email)) {
@@ -51,4 +66,35 @@ export async function registerAccount(fields) {
   };
   await AsyncStorage.setItem(accountKey, JSON.stringify([...accounts, { ...profile, salt, digest }]));
   return true;
+}
+
+export async function authenticate(identity, password) {
+  const login = normalize(identity);
+  if ((login === demoProfile.username || login === demoProfile.email) && password === 'demo123') {
+    return demoProfile;
+  }
+  const record = (await readAccounts()).find(
+    (account) => account.email === login || account.username === login,
+  );
+  if (!record) return null;
+  const { salt, digest, ...profile } = record;
+  return await passwordDigest(password, salt) === digest ? profile : null;
+}
+
+export async function loadSession() {
+  const id = await AsyncStorage.getItem(sessionKey);
+  if (!id) return null;
+  if (id === demoProfile.id) return demoProfile;
+  const account = (await readAccounts()).find((record) => record.id === id);
+  if (!account) return null;
+  const { name, username, email, age, country } = account;
+  return { id, name, username, email, age, country };
+}
+
+export function saveSession(id) {
+  return AsyncStorage.setItem(sessionKey, id);
+}
+
+export function clearSession() {
+  return AsyncStorage.removeItem(sessionKey);
 }

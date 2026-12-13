@@ -1,7 +1,9 @@
+import { Link, Redirect, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 
-import { AccessField, AccessPage, Feedback, PrimaryAction } from '../components/access';
+import { AccessField, AccessPage, Feedback, PrimaryAction, accessLink } from '../components/access';
 import { registerAccount, validateRegistration } from '../storage/accounts';
+import { useSession } from '../storage/session';
 
 const initialFields = { name: '', username: '', email: '', age: '', country: '', password: '' };
 const fieldsConfig = [
@@ -14,42 +16,44 @@ const fieldsConfig = [
 ];
 
 export default function Signup() {
+  const router = useRouter();
+  const { profile } = useSession();
   const [fields, setFields] = useState(initialFields);
   const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState(null);
+  const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const saving = useRef(false);
 
   function updateField(name, value) {
     setFields((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
-    setMessage(null);
+    setError('');
   }
 
   async function submit() {
     if (saving.current) return;
     const nextErrors = validateRegistration(fields);
     setErrors(nextErrors);
-    setMessage(null);
+    setError('');
     if (Object.keys(nextErrors).length) return;
 
     saving.current = true;
     setBusy(true);
     try {
       if (await registerAccount(fields)) {
-        setFields(initialFields);
-        setMessage({ text: 'Conta criada neste dispositivo.' });
+        router.replace({ pathname: '/login', params: { registered: '1' } });
       } else {
-        setMessage({ error: true, text: 'Este usuário ou e-mail já está cadastrado.' });
+        setError('Este usuário ou e-mail já está cadastrado.');
       }
     } catch {
-      setMessage({ error: true, text: 'Não foi possível salvar a conta. Tente novamente.' });
+      setError('Não foi possível salvar a conta. Tente novamente.');
     } finally {
       saving.current = false;
       setBusy(false);
     }
   }
 
+  if (profile) return <Redirect href="/home" />;
   return (
     <AccessPage title="Criar uma conta" description="Tenha suas práticas de meditação em um só lugar.">
       {fieldsConfig.map(([name, label, options]) => (
@@ -66,8 +70,9 @@ export default function Signup() {
           {...options}
         />
       ))}
-      <Feedback error={message?.error}>{message?.text}</Feedback>
+      <Feedback error>{error}</Feedback>
       <PrimaryAction title={busy ? 'Criando conta…' : 'Cadastrar'} onPress={submit} disabled={busy} />
+      {!busy && <Link replace href="/login" style={accessLink}>Já tenho conta</Link>}
     </AccessPage>
   );
 }

@@ -1,0 +1,55 @@
+# Entreato · Aplicativo de meditação
+
+Entrega dos laboratórios de histórias de usuário e esboços de tela, opção B (React Native). Entreato reúne exercícios de meditação, instruções, favoritos, calendário de lembretes e um resumo de práticas.
+
+## Abrir o projeto
+
+As [histórias de usuário estão em Markdown](meditation_user_stories.md). Abra a [prancha](index.html) no navegador e selecione **Abrir protótipo** para explorar o catálogo ou **Testar tela de entrada** para iniciar pelo acesso.
+
+Use **Entrar com conta de demonstração** ou informe **demo@exemplo.com** com senha **demo123**. Também é possível criar uma conta com dados fictícios. Perfil, favoritos, tema, histórico e lembretes ficam neste navegador por conta. Os avisos de horários são demonstrados com o protótipo aberto.
+
+## Histórias e planejamento
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| [meditation_user_stories.md](meditation_user_stories.md) | Personas, histórias, critérios de aceitação, pontos e notas |
+| [issue_template.md](issue_template.md) | Modelo editável de história |
+| [product_backlog.md](product_backlog.md) | Histórias ordenadas por prioridade e agrupadas por funcionalidade |
+
+## Evidências para o questionário
+
+| Pergunta | Arquivo |
+| --- | --- |
+| 1 · Notificações | [userstories-notifications-evidence.png](evidencias/userstories-notifications-evidence.png) |
+| 2 · Tela de detalhes | [userStories-detailScreen-evidence.png](evidencias/userStories-detailScreen-evidence.png) |
+| 3 · Tela inicial | [userStories-homeScreen-evidence.png](evidencias/userStories-homeScreen-evidence.png) |
+| 4 e 12 · Repositório público | [leonardonadson/meditationApp](https://github.com/leonardonadson/meditationApp) |
+| 5 · Esboços de tela | [figma-evidence.png](evidencias/figma-evidence.png) |
+| 6 · Tela de configurações | [userstories-settingscreen-evidence.png](evidencias/userstories-settingscreen-evidence.png) |
+| 7 · Menu de configurações | [userstories-menusettings-evidence.png](evidencias/userstories-menusettings-evidence.png) |
+| 8 · Arquivo de histórias | [meditation_user_stories.md](meditation_user_stories.md) |
+| 9 · API externa | [userStories-externalAPI-evidence.png](evidencias/userStories-externalAPI-evidence.png) |
+| 10 · Acesso e cadastro | [userstories-login-registration-evidence.png](evidencias/userstories-login-registration-evidence.png) |
+| 11 · Dados persistentes | [userStories-persistent-evidence.png](evidencias/userStories-persistent-evidence.png) |
+
+As capturas das histórias foram tiradas do Markdown para anexar ao questionário. Os nomes na tabela seguem o questionário. [figma-evidence1.png](evidencias/figma-evidence1.png) e [figma-evidence2.png](evidencias/figma-evidence2.png) seguem o agrupamento de telas do PDF.
+
+## Telas e fluxos
+
+| Tela | O que verificar |
+| --- | --- |
+| Entrada e cadastro | Alternar os formulários, criar uma conta e testar avisos de validação |
+| Tela inicial | Conferir saudação, meditações populares e lista horizontal de recomendações |
+| Detalhe da meditação | Alternar abas Sobre e Instruções, praticar, compartilhar e salvar |
+| Menu de ajustes | Acessar favoritos, lembretes, configurações, progresso e saída |
+| Configurações | Editar dados da conta, trocar tema e configurar notificações |
+| Lembretes diários | Mudar de mês, selecionar data e hora, criar e excluir lembretes |
+| Meus favoritos | Abrir o detalhe de um exercício salvo |
+| Dados locais e meu progresso | Conferir preferências salvas, registros recentes e resumo semanal |
+| Reflexão do dia | Ler uma reflexão, conferir a fonte e observar o estado da consulta |
+
+## Referências
+
+As reflexões vêm da API de citações de exemplo do DummyJSON. A interface mostra o autor e indica quando a citação é uma amostra local. [Documentação do DummyJSON](https://dummyjson.com/docs/quotes)
+
+As três fotos salvas na pasta imagens são do Unsplash. As pranchas usam espaços reservados no lugar das fotos. [Lago](https://images.unsplash.com/photo-1446776860596-1b8c4c6dc048) · [Floresta](https://images.unsplash.com/photo-1441974231531-c6227db76b6e) · [Serra](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) · [Licença do Unsplash](https://unsplash.com/license)

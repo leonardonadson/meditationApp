@@ -17,6 +17,8 @@ Em **Explorar**, abra o destaque popular ou um cartão de **Meditações do dia*
 
 [Repositório para envio](https://github.com/leonardonadson/meditationApp) · [Captura da tela inicial](evidencias/home-screen-evidence.png)
 
+[Validação do cadastro e conta no armazenamento local](evidencias/signup_screen_evidence.png) · [Validação do login e sessão no armazenamento local](evidencias/login_screen_evidence.png)
+
 [Navegação de Explorar para detalhes](evidencias/evidence-detail-navigation.jpg) · [Tela de detalhes](evidencias/evidence-detail-screen.png)
 
 ## Abrir o protótipo web

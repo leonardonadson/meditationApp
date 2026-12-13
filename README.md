@@ -1,6 +1,6 @@
 # Entreato · Aplicativo de meditação
 
-Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial e detalhes da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
+Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes e persistência da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
 
 ## Executar o aplicativo Expo
 
@@ -20,6 +20,14 @@ Em **Explorar**, abra o destaque popular ou um cartão de **Meditações do dia*
 [Validação do cadastro e conta no armazenamento local](evidencias/signup_screen_evidence.png) · [Validação do login e sessão no armazenamento local](evidencias/login_screen_evidence.png)
 
 [Navegação de Explorar para detalhes](evidencias/evidence-detail-navigation.jpg) · [Tela de detalhes](evidencias/evidence-detail-screen.png)
+
+## Verificar a persistência
+
+Adicione uma meditação aos favoritos na tela de detalhes e abra **Meus favoritos** em **Explorar**. Recarregue a página para conferir se a prática continua na lista. Abra um item, remova-o dos favoritos e volte para conferir a lista atualizada. O `AsyncStorage` guarda os favoritos por conta no dispositivo.
+
+Na versão web, abra **Application → Local storage** no Chrome e procure pelas chaves com o prefixo `@entreato/favorites/`.
+
+[Código da persistência](storage/favorites.js) · [Armazenamento local](evidencias/evidence-persistence.png) · [Tela integrada à persistência](evidencias/evidence-integrateScreen-persistence.png)
 
 ## Abrir o protótipo web
 

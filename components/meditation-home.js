@@ -6,6 +6,26 @@ import { colors } from './access';
 const exerciseHref = ({ id }) => ({ pathname: '/meditacao/[id]', params: { id } });
 export const metadata = ({ theme, minutes }) => `${theme} · ${minutes} min`;
 
+export function MeditationCard({ item, fromFavorites = false }) {
+  const href = exerciseHref(item);
+  if (fromFavorites) href.params.origem = 'favoritos';
+  return (
+    <Link href={href} asChild>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={`${item.title}, ${metadata(item)}`}
+        style={StyleSheet.flatten([styles.card, fromFavorites ? styles.favoriteCard : styles.dailyCard])}
+      >
+        <Image source={item.image} style={fromFavorites ? styles.favoriteImage : styles.dailyImage} />
+        <View style={fromFavorites ? styles.favoriteBody : styles.dailyBody}>
+          <Text style={styles.label}>{metadata(item)}</Text>
+          <Text style={styles.dailyTitle}>{item.title}</Text>
+        </View>
+      </Pressable>
+    </Link>
+  );
+}
+
 export function Welcome({ name }) {
   return (
     <View style={styles.welcome}>
@@ -38,21 +58,7 @@ export function DailyMeditation({ items }) {
     <View style={styles.section}>
       <Text accessibilityRole="header" style={styles.sectionTitle}>Meditações do dia</Text>
       <ScrollView horizontal contentContainerStyle={styles.carousel} showsHorizontalScrollIndicator>
-        {items.map((item) => (
-          <Link key={item.id} href={exerciseHref(item)} asChild>
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel={`${item.title}, ${metadata(item)}`}
-              style={StyleSheet.flatten([styles.card, styles.dailyCard])}
-            >
-              <Image source={item.image} style={styles.dailyImage} />
-              <View style={styles.dailyBody}>
-                <Text style={styles.label}>{metadata(item)}</Text>
-                <Text style={styles.dailyTitle}>{item.title}</Text>
-              </View>
-            </Pressable>
-          </Link>
-        ))}
+        {items.map((item) => <MeditationCard key={item.id} item={item} />)}
       </ScrollView>
     </View>
   );
@@ -81,5 +87,8 @@ const styles = StyleSheet.create({
   dailyCard: { width: 159 },
   dailyImage: { height: 77, width: '100%', backgroundColor: colors.muted },
   dailyBody: { padding: 9, gap: 3 },
+  favoriteCard: { flexDirection: 'row', alignItems: 'center' },
+  favoriteImage: { width: 100, height: 82, backgroundColor: colors.muted },
+  favoriteBody: { flex: 1, padding: 12, gap: 4 },
   dailyTitle: { color: colors.ink, fontSize: 15, fontWeight: '700', lineHeight: 19 },
 });

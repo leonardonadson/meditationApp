@@ -1,4 +1,4 @@
-import { Redirect, Stack } from 'expo-router';
+import { Link, Redirect, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -40,6 +40,7 @@ export default function Home() {
           </View>
           <Feedback error>{error}</Feedback>
           <Welcome name={profile.name} />
+          <Link href="/favoritos" style={styles.favorites}>Meus favoritos</Link>
           <PopularMeditation item={meditations[0]} />
           <DailyMeditation items={dailyOrder(new Date())} />
         </View>
@@ -58,4 +59,9 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: colors.line, borderRadius: 10,
   },
   signOutText: { color: colors.accent, fontWeight: '700' },
+  favorites: {
+    alignSelf: 'flex-start', color: colors.accent, fontWeight: '700',
+    backgroundColor: colors.paper, paddingHorizontal: 14, paddingVertical: 12,
+    borderWidth: 1, borderColor: colors.line, borderRadius: 11, overflow: 'hidden',
+  },
 });

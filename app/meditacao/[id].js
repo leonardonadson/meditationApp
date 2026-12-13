@@ -9,10 +9,14 @@ import { useSession } from '../../storage/session';
 
 export default function MeditationRoute() {
   const { profile } = useSession();
-  const { id } = useLocalSearchParams();
+  const { id, origem } = useLocalSearchParams();
   if (!profile) return <Redirect href="/login" />;
   const item = meditations.find((meditation) => meditation.id === id);
-  const backLink = <Link href="/home" dismissTo style={styles.back}>Voltar para Explorar</Link>;
+  const backLink = origem === 'favoritos' ? (
+    <Link href="/favoritos" dismissTo style={styles.back}>Voltar para Favoritos</Link>
+  ) : (
+    <Link href="/home" dismissTo style={styles.back}>Voltar para Explorar</Link>
+  );
 
   return (
     <SafeAreaView style={styles.safeArea}>

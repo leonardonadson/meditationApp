@@ -65,6 +65,10 @@ As [histórias de usuário estão em Markdown](meditation_user_stories.md). Abra
 
 Use **Entrar com conta de demonstração** ou informe **demo@exemplo.com** com senha **demo123**. Também é possível criar uma conta com dados fictícios. Perfil, favoritos, tema, histórico e lembretes ficam neste navegador por conta. Os avisos de horários são demonstrados com o protótipo aberto.
 
+## Preparação para publicação
+
+A ficha do Entreato reúne as descrições da loja, o ícone, as capturas e o vídeo. O mesmo documento descreve os perfis do EAS para teste e distribuição. [Ficha da loja e preparação dos pacotes](publicacao/README.md)
+
 ## Histórias e planejamento
 
 | Arquivo | Conteúdo |

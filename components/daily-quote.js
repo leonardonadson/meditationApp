@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
-import { Feedback, PrimaryAction, colors } from './access';
+import { Feedback, PrimaryAction } from './access';
+import { useThemeColors, useThemeStyles } from './theme';
 
 async function fetchQuote(signal) {
   const response = await fetch('https://dummyjson.com/quotes/random', {
@@ -24,6 +25,8 @@ const localQuote = {
 };
 
 export function DailyQuote() {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(createStyles);
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState(null);
 
@@ -79,7 +82,7 @@ export function DailyQuote() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   section: { gap: 10 },
   heading: { color: colors.ink, fontSize: 22, lineHeight: 28, fontWeight: '700' },
   card: { backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.line, borderRadius: 18, padding: 18, gap: 6 },

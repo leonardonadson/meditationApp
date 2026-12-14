@@ -1,6 +1,6 @@
 # Entreato · Aplicativo de meditação
 
-Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes, persistência e integração de API da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
+Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes, persistência, integração de API e menu de configurações da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
 
 ## Executar o aplicativo Expo
 
@@ -34,6 +34,14 @@ Na versão web, abra **Application → Local storage** no Chrome e procure pelas
 Ao fim de **Explorar**, o componente **Reflexão do dia** consulta uma citação aleatória do DummyJSON e mostra o texto, o autor e a fonte. Use **Buscar outra reflexão** para fazer uma nova consulta. Em caso de falha, aparece uma amostra local identificada com a opção **Tentar novamente**. [Documentação do DummyJSON](https://dummyjson.com/docs/quotes)
 
 [Código da consulta GET](components/daily-quote.js) · [Captura do código](evidencias/evidence-fetch-apiData.png) · [Reflexão exibida em Explorar](evidencias/evidence-api-ux.png)
+
+## Usar o menu de ajustes
+
+Em **Explorar**, toque no ícone **Ajustes**. O menu exibe a saudação da conta e dá acesso a **Configurações**, **Meus favoritos**, **Lembretes diários** e **Sair da conta**. Em **Configurações**, consulte a conta e escolha a aparência. Em **Lembretes diários**, salve a preferência de horário da prática no dispositivo.
+
+Escolha **Sair da conta** e confirme para voltar à tela de entrada. Os favoritos e as preferências ficam disponíveis quando você voltar a entrar na conta.
+
+[Código do menu](app/ajustes.js) · [Captura do menu](evidencias/evidence-menu.png)
 
 ## Abrir o protótipo web
 

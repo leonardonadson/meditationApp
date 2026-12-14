@@ -1,12 +1,13 @@
 import { Link } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { colors } from './access';
+import { useThemeStyles } from './theme';
 
 const exerciseHref = ({ id }) => ({ pathname: '/meditacao/[id]', params: { id } });
 export const metadata = ({ theme, minutes }) => `${theme} · ${minutes} min`;
 
 export function MeditationCard({ item, fromFavorites = false }) {
+  const styles = useThemeStyles(createStyles);
   const href = exerciseHref(item);
   if (fromFavorites) href.params.origem = 'favoritos';
   return (
@@ -27,6 +28,7 @@ export function MeditationCard({ item, fromFavorites = false }) {
 }
 
 export function Welcome({ name }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.welcome}>
       <Text accessibilityRole="header" style={styles.greeting}>Olá, {name.split(/\s+/)[0]}!</Text>
@@ -36,6 +38,7 @@ export function Welcome({ name }) {
 }
 
 export function PopularMeditation({ item }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text accessibilityRole="header" style={styles.sectionTitle}>Meditações populares</Text>
@@ -54,6 +57,7 @@ export function PopularMeditation({ item }) {
 
 // As recomendações usam uma lista horizontal para manter os cartões legíveis em telas estreitas.
 export function DailyMeditation({ items }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text accessibilityRole="header" style={styles.sectionTitle}>Meditações do dia</Text>
@@ -64,7 +68,7 @@ export function DailyMeditation({ items }) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   welcome: { gap: 5, marginBottom: 2 },
   greeting: { color: colors.ink, fontSize: 34, lineHeight: 40, fontWeight: '800' },
   body: { color: colors.text, fontSize: 15, lineHeight: 21 },
@@ -79,7 +83,7 @@ const styles = StyleSheet.create({
   label: { color: colors.accent, fontWeight: '700', fontSize: 13, lineHeight: 18 },
   cardTitle: { color: colors.ink, fontSize: 22, lineHeight: 27, fontWeight: '700' },
   detailLink: {
-    alignSelf: 'flex-start', color: '#fff', backgroundColor: colors.accent, fontWeight: '700',
+    alignSelf: 'flex-start', color: colors.onAccent, backgroundColor: colors.accent, fontWeight: '700',
     fontSize: 15, marginTop: 5, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 10,
     overflow: 'hidden',
   },

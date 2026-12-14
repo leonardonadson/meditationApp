@@ -3,8 +3,9 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Feedback, PrimaryAction, colors } from '../components/access';
+import { Feedback, PrimaryAction } from '../components/access';
 import { MeditationCard } from '../components/meditation-home';
+import { useThemeColors, useThemeStyles } from '../components/theme';
 import { meditations } from '../data/meditations';
 import { loadFavoriteIds } from '../storage/favorites';
 import { useSession } from '../storage/session';
@@ -12,6 +13,8 @@ import { useSession } from '../storage/session';
 const meditationIds = meditations.map((item) => item.id);
 
 function FavoritesList({ accountId }) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(createStyles);
   const [items, setItems] = useState(null);
   const [error, setError] = useState(false);
   const [revision, setRevision] = useState(0);
@@ -59,6 +62,7 @@ function FavoritesList({ accountId }) {
 
 export default function Favorites() {
   const { profile } = useSession();
+  const styles = useThemeStyles(createStyles);
   if (!profile) return <Redirect href="/login" />;
 
   return (
@@ -75,7 +79,7 @@ export default function Favorites() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.background },
   frame: { alignItems: 'center', padding: 16 },
   content: { width: '100%', maxWidth: 720, gap: 14 },

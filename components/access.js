@@ -1,22 +1,15 @@
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-export const colors = {
-  ink: '#172e26',
-  text: '#385148',
-  accent: '#245341',
-  line: '#c7d7cb',
-  paper: '#fffdf8',
-  background: '#edf3e9',
-  muted: '#e3eddf',
-  error: '#9f2828',
-};
+import { lightColors, useThemeColors, useThemeStyles } from './theme';
 
 export function Brand() {
+  const styles = useThemeStyles(createStyles);
   return <Text style={styles.wordmark}>Entreato</Text>;
 }
 
 export function AccessPage({ title, description, children }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.container}>
@@ -32,6 +25,8 @@ export function AccessPage({ title, description, children }) {
 }
 
 export function AccessField({ label, error, ...input }) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -47,6 +42,7 @@ export function AccessField({ label, error, ...input }) {
 }
 
 export function Feedback({ children, error = false }) {
+  const styles = useThemeStyles(createStyles);
   if (!children) return null;
   return (
     <Text accessibilityLiveRegion={error ? 'assertive' : 'polite'} style={error ? styles.error : styles.success}>
@@ -56,6 +52,7 @@ export function Feedback({ children, error = false }) {
 }
 
 export function PrimaryAction({ title, onPress, disabled = false }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -69,14 +66,14 @@ export function PrimaryAction({ title, onPress, disabled = false }) {
 }
 
 export const accessLink = {
-  color: colors.accent,
+  color: lightColors.accent,
   fontWeight: '700',
   paddingVertical: 12,
   textAlign: 'center',
   textDecorationLine: 'underline',
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.background },
   container: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 18 },
   panel: {
@@ -109,5 +106,5 @@ const styles = StyleSheet.create({
     paddingVertical: 10, paddingHorizontal: 16, borderRadius: 11, backgroundColor: colors.accent,
   },
   pressed: { opacity: 0.76 },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  buttonText: { color: colors.onAccent, fontSize: 16, fontWeight: '700' },
 });

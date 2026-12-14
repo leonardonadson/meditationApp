@@ -4,10 +4,12 @@ import {
 } from 'react-native';
 
 import { isFavorite, saveFavorite } from '../storage/favorites';
-import { Feedback, PrimaryAction, colors } from './access';
+import { Feedback, PrimaryAction } from './access';
 import { metadata } from './meditation-home';
+import { useThemeColors, useThemeStyles } from './theme';
 
 function TopDisplay({ item }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View style={styles.top}>
       <Image source={item.image} style={styles.image} />
@@ -20,6 +22,7 @@ function TopDisplay({ item }) {
 const tabs = ['Sobre', 'Instruções'];
 
 function DetailTabs({ current, onChange }) {
+  const styles = useThemeStyles(createStyles);
   return (
     <View accessibilityRole="tablist" style={styles.tabs}>
       {tabs.map((tab) => {
@@ -43,10 +46,12 @@ function DetailTabs({ current, onChange }) {
 }
 
 function About({ description }) {
+  const styles = useThemeStyles(createStyles);
   return <Text style={styles.body}>{description}</Text>;
 }
 
 function Instructions({ steps }) {
+  const styles = useThemeStyles(createStyles);
   return steps.map((step, index) => (
     <View key={step} style={styles.step}>
       <Text style={styles.stepNumber}>{index + 1}.</Text>
@@ -61,6 +66,8 @@ function Footer({ favorite, saving, disabled, onToggle }) {
 }
 
 export function MeditationDetail({ item, accountId, backLink }) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(createStyles);
   const [tab, setTab] = useState(tabs[0]);
   const [favorite, setFavorite] = useState(null);
   const [favoriteError, setFavoriteError] = useState('');
@@ -166,7 +173,7 @@ export function MeditationDetail({ item, accountId, backLink }) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   frame: { alignItems: 'center', paddingHorizontal: 16, paddingTop: 10, paddingBottom: 28 },
   content: { width: '100%', maxWidth: 720, gap: 14 },
   header: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between' },

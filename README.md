@@ -45,6 +45,8 @@ Em **Lembretes diários**, ative as notificações e permita os avisos. Escolha 
 
 No Android ou iOS, o sistema agenda as notificações locais. No Chrome para desktop, autorize as notificações do site e mantenha a aba aberta até o horário do lembrete.
 
+Capturas do laboratório no Chrome. [Lembrete agendado](evidencias/evidence-notifications-settings.png) · [Envio da notificação de teste](evidencias/evidence-notifications-test.png)
+
 Escolha **Sair da conta** e confirme para voltar à tela de entrada. Os favoritos e as preferências ficam disponíveis quando você voltar a entrar na conta.
 
 [Código do menu](app/ajustes.js) · [Captura do menu](evidencias/evidence-menu.png)

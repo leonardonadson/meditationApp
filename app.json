@@ -2,13 +2,33 @@
   "expo": {
     "name": "Entreato",
     "slug": "entreato",
+    "version": "1.0.0",
     "scheme": "entreato",
     "orientation": "default",
+    "icon": "./assets/marca/icone.png",
     "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.leonardonadson.entreato",
+      "buildNumber": "1",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.leonardonadson.entreato",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/marca/icone-adaptavel.png",
+        "backgroundColor": "#172e26"
+      }
+    },
     "plugins": [
       "expo-router",
       "@react-native-community/datetimepicker",
-      "expo-notifications"
+      "expo-notifications",
+      ["expo-splash-screen", {
+        "image": "./assets/marca/abertura.png",
+        "backgroundColor": "#edf3e9",
+        "imageWidth": 150
+      }]
     ],
     "web": {
       "bundler": "metro",

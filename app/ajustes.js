@@ -11,7 +11,7 @@ import { useSession } from '../storage/session';
 const entries = [
   { href: '/configuracoes', icon: 'tune', label: 'Configurações', description: 'Conta e aparência' },
   { href: '/favoritos', icon: 'favorite-border', label: 'Meus favoritos', description: 'Meditações que você salvou' },
-  { href: '/lembretes', icon: 'notifications-none', label: 'Lembretes diários', description: 'Preferência de horário' },
+  { href: '/lembretes', icon: 'notifications-none', label: 'Lembretes diários', description: 'Agendar notificações' },
 ];
 
 export default function SettingsMenu() {

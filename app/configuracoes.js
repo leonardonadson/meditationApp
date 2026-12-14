@@ -159,7 +159,7 @@ function AlertSettings({ id }) {
         <>
           <PreferenceSwitch label="Novidades do catálogo" value={alerts.news} onChange={(value) => update('news', value)} disabled={saving} />
           <PreferenceSwitch label="Promoções" value={alerts.promotions} onChange={(value) => update('promotions', value)} disabled={saving} />
-          <Link href="/lembretes" style={styles.link}>Ajustar lembrete diário</Link>
+          <Link href="/lembretes" style={styles.link}>Gerenciar lembretes</Link>
         </>
       ) : error ? (
         <PrimaryAction title="Tentar novamente" onPress={() => setRevision((current) => current + 1)} />

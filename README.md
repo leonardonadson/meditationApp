@@ -1,6 +1,6 @@
 # Entreato · Aplicativo de meditação
 
-Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes, persistência, integração de API, menu e tela de configurações da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
+Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes, persistência, integração de API, configurações e notificações da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
 
 ## Executar o aplicativo Expo
 
@@ -37,7 +37,13 @@ Ao fim de **Explorar**, o componente **Reflexão do dia** consulta uma citação
 
 ## Usar o menu de ajustes
 
-Em **Explorar**, toque no ícone **Ajustes**. O menu exibe a saudação da conta e dá acesso a **Configurações**, **Meus favoritos**, **Lembretes diários** e **Sair da conta**. Em **Lembretes diários**, salve a preferência de horário da prática no dispositivo.
+Em **Explorar**, toque no ícone **Ajustes**. O menu exibe a saudação da conta e dá acesso a **Configurações**, **Meus favoritos**, **Lembretes diários** e **Sair da conta**.
+
+## Testar notificações
+
+Em **Lembretes diários**, ative as notificações e permita os avisos. Escolha uma data futura no calendário, informe o horário no formato `HH:MM` e toque em **Adicionar lembrete**. Use **Enviar notificação de teste** para conferir a entrega. Para cancelar um aviso, exclua o lembrete da lista. Também é possível desativar os avisos e manter a lista para uso posterior.
+
+No Android ou iOS, o sistema agenda as notificações locais. No Chrome para desktop, autorize as notificações do site e mantenha a aba aberta até o horário do lembrete.
 
 Escolha **Sair da conta** e confirme para voltar à tela de entrada. Os favoritos e as preferências ficam disponíveis quando você voltar a entrar na conta.
 
@@ -47,7 +53,7 @@ Escolha **Sair da conta** e confirme para voltar à tela de entrada. Os favorito
 
 Em **Configurações**, use **Tema escuro** para mudar a aparência do aplicativo inteiro. Em uma conta cadastrada, edite nome, e-mail e, se desejar, senha. Os favoritos permanecem associados à conta depois da troca de credenciais.
 
-Os controles de novidades e promoções registram preferências separadas por conta. O horário do lembrete pode ser configurado em **Lembretes diários**. Para consultar as práticas salvas, use **Gerenciar favoritos**.
+Os controles de novidades e promoções registram preferências separadas por conta. Use **Gerenciar lembretes** para ajustar os avisos de prática ou **Gerenciar favoritos** para consultar as práticas salvas.
 
 [Código da tela de configurações](app/configuracoes.js) · [Provedor do tema](components/theme.js) · [Captura da tela de configurações](evidencias/evidence-settings-screen.png)
 

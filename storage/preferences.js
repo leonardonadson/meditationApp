@@ -14,7 +14,13 @@ export function saveDarkMode(id, enabled) {
 
 export async function loadReminder(id) {
   const saved = await AsyncStorage.getItem(reminderKey(id));
-  return saved ? JSON.parse(saved) : { enabled: false, time: '19:00' };
+  if (!saved) return { enabled: false, reminders: [] };
+  const settings = JSON.parse(saved);
+  if (Array.isArray(settings.reminders)) return settings;
+  return {
+    enabled: settings.enabled,
+    reminders: [{ id: `daily-${settings.time}`, time: settings.time }],
+  };
 }
 
 export function saveReminder(id, reminder) {

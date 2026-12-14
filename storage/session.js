@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 import { authenticate, clearSession, loadSession, saveSession, updateAccount } from './accounts';
+import { activateReminderAccount } from './reminders';
 
 const SessionContext = createContext(null);
 
@@ -13,7 +14,10 @@ export function SessionProvider({ children }) {
     async function restore() {
       try {
         const saved = await loadSession();
-        if (active) setProfile(saved);
+        if (active) {
+          activateReminderAccount(saved?.id).catch(() => {});
+          setProfile(saved);
+        }
       } catch {
         if (active) setProfile(null);
       } finally {
@@ -28,12 +32,19 @@ export function SessionProvider({ children }) {
     const account = await authenticate(identity, password);
     if (!account) return false;
     await saveSession(account.id);
+    activateReminderAccount(account.id).catch(() => {});
     setProfile(account);
     return true;
   }
 
   async function signOut() {
-    await clearSession();
+    await activateReminderAccount(null);
+    try {
+      await clearSession();
+    } catch (error) {
+      await activateReminderAccount(profile.id);
+      throw error;
+    }
     setProfile(null);
   }
 

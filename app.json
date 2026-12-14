@@ -5,7 +5,15 @@
     "scheme": "entreato",
     "orientation": "default",
     "userInterfaceStyle": "light",
-    "plugins": ["expo-router"],
-    "web": { "bundler": "metro", "lang": "pt-BR", "themeColor": "#edf3e9" }
+    "plugins": [
+      "expo-router",
+      "@react-native-community/datetimepicker",
+      "expo-notifications"
+    ],
+    "web": {
+      "bundler": "metro",
+      "lang": "pt-BR",
+      "themeColor": "#edf3e9"
+    }
   }
 }

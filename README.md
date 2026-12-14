@@ -1,6 +1,6 @@
 # Entreato · Aplicativo de meditação
 
-Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes, persistência, integração de API e menu de configurações da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
+Entrega dos laboratórios de histórias de usuário, esboços, cadastro, login, tela inicial, detalhes, persistência, integração de API, menu e tela de configurações da opção B (React Native). Entreato reúne exercícios de meditação e instruções de prática.
 
 ## Executar o aplicativo Expo
 
@@ -37,11 +37,19 @@ Ao fim de **Explorar**, o componente **Reflexão do dia** consulta uma citação
 
 ## Usar o menu de ajustes
 
-Em **Explorar**, toque no ícone **Ajustes**. O menu exibe a saudação da conta e dá acesso a **Configurações**, **Meus favoritos**, **Lembretes diários** e **Sair da conta**. Em **Configurações**, consulte a conta e escolha a aparência. Em **Lembretes diários**, salve a preferência de horário da prática no dispositivo.
+Em **Explorar**, toque no ícone **Ajustes**. O menu exibe a saudação da conta e dá acesso a **Configurações**, **Meus favoritos**, **Lembretes diários** e **Sair da conta**. Em **Lembretes diários**, salve a preferência de horário da prática no dispositivo.
 
 Escolha **Sair da conta** e confirme para voltar à tela de entrada. Os favoritos e as preferências ficam disponíveis quando você voltar a entrar na conta.
 
 [Código do menu](app/ajustes.js) · [Captura do menu](evidencias/evidence-menu.png)
+
+## Personalizar o Entreato
+
+Em **Configurações**, use **Tema escuro** para mudar a aparência do aplicativo inteiro. Em uma conta cadastrada, edite nome, e-mail e, se desejar, senha. Os favoritos permanecem associados à conta depois da troca de credenciais.
+
+Os controles de novidades e promoções registram preferências separadas por conta. O horário do lembrete pode ser configurado em **Lembretes diários**. Para consultar as práticas salvas, use **Gerenciar favoritos**.
+
+[Código da tela de configurações](app/configuracoes.js) · [Provedor do tema](components/theme.js) · [Captura da tela de configurações](evidencias/evidence-settings-screen.png)
 
 ## Abrir o protótipo web
 

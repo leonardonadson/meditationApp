@@ -1,6 +1,9 @@
-import { useMemo } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 import { useSession } from '../storage/session';
+import { loadDarkMode, saveDarkMode } from '../storage/preferences';
+
+const ThemeContext = createContext(null);
 
 export const lightColors = {
   ink: '#172e26',
@@ -26,8 +29,46 @@ const darkColors = {
   error: '#ffaea9',
 };
 
+export function ThemeProvider({ children }) {
+  const { profile } = useSession();
+  const id = profile?.id;
+  const [theme, setTheme] = useState(null);
+
+  useEffect(() => {
+    if (!id) {
+      setTheme(null);
+      return;
+    }
+    let active = true;
+    async function restore() {
+      const dark = await loadDarkMode(id).catch(() => false);
+      if (active) setTheme({ id, dark });
+    }
+    restore();
+    return () => { active = false; };
+  }, [id]);
+
+  const themeLoading = Boolean(id && theme?.id !== id);
+  const darkMode = Boolean(id && theme?.id === id && theme.dark);
+
+  async function changeTheme(dark) {
+    await saveDarkMode(id, dark);
+    setTheme((current) => current?.id === id ? { id, dark } : current);
+  }
+
+  return (
+    <ThemeContext.Provider value={{ darkMode, themeLoading, changeTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export function useAppTheme() {
+  return useContext(ThemeContext);
+}
+
 export function useThemeColors() {
-  return useSession().darkMode ? darkColors : lightColors;
+  return useAppTheme().darkMode ? darkColors : lightColors;
 }
 
 export function useThemeStyles(createStyles) {

@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const themeKey = (id) => `@entreato/theme/${id}`;
 const reminderKey = (id) => `@entreato/reminder/${id}`;
+const alertsKey = (id) => `@entreato/alerts/${id}`;
 
 export async function loadDarkMode(id) {
   return await AsyncStorage.getItem(themeKey(id)) === 'dark';
@@ -18,4 +19,13 @@ export async function loadReminder(id) {
 
 export function saveReminder(id, reminder) {
   return AsyncStorage.setItem(reminderKey(id), JSON.stringify(reminder));
+}
+
+export async function loadAlerts(id) {
+  const saved = await AsyncStorage.getItem(alertsKey(id));
+  return saved ? JSON.parse(saved) : { news: false, promotions: false };
+}
+
+export function saveAlerts(id, alerts) {
+  return AsyncStorage.setItem(alertsKey(id), JSON.stringify(alerts));
 }
